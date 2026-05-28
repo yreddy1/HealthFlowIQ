@@ -12,7 +12,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) — you'll be redirected to the login page.
 
-**Demo credentials:** `admin` / `hie2024`
+**Demo credentials:** `admin` / `hie2026`
 
 ## Features
 

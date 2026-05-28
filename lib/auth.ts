@@ -1,7 +1,7 @@
 'use client';
 
 const USERNAME = process.env.NEXT_PUBLIC_ADMIN_USERNAME ?? 'admin';
-const PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD ?? 'hie2024';
+const PASSWORD = process.env.NEXT_PUBLIC_ADMIN_PASSWORD ?? 'hie2026';
 
 const SESSION_KEY = 'hie_auth_session';
 

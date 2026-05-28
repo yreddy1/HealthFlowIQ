@@ -21,7 +21,7 @@ export default function LoginPage() {
       if (ok) {
         router.push('/dashboard');
       } else {
-        setError('Invalid credentials. Try admin / hie2024');
+        setError('Invalid credentials. Try admin / hie2026');
         setLoading(false);
       }
     }, 600);
@@ -119,7 +119,7 @@ export default function LoginPage() {
           </form>
 
           <p className="text-center text-xs text-slate-600 mt-6">
-            Demo credentials: <span className="text-slate-500 font-mono">admin / hie2024</span>
+            Demo credentials: <span className="text-slate-500 font-mono">admin / hie2026</span>
           </p>
         </div>
 
