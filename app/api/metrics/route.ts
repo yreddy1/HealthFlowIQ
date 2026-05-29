@@ -9,7 +9,8 @@ export async function GET(req: NextRequest) {
     const data = category
       ? await getMetricsByCategory(category)
       : await getAllMetrics();
-    return NextResponse.json({ metrics: data, source: 'supabase' });
+    const source = data.length > 0 ? 'supabase' : 'empty';
+    return NextResponse.json({ metrics: data, source });
   } catch (err: any) {
     return NextResponse.json(
       { error: err.message ?? 'Failed to fetch metrics', metrics: [] },

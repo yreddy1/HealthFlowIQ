@@ -61,7 +61,7 @@ function ConfidenceBadge({ level }: { level: string }) {
 export default function BenchmarksPage() {
   const [metrics, setMetrics] = useState<Metric[]>([]);
   const [loading, setLoading] = useState(true);
-  const [dataSource, setDataSource] = useState<'supabase' | 'static' | null>(null);
+  const [dataSource, setDataSource] = useState<'supabase' | 'static' | 'empty' | null>(null);
 
   useEffect(() => {
     fetch('/api/metrics')
@@ -101,10 +101,16 @@ export default function BenchmarksPage() {
                   <span className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg border ${
                     dataSource === 'supabase'
                       ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
-                      : 'text-amber-400 bg-amber-500/10 border-amber-500/20'
+                      : dataSource === 'empty'
+                        ? 'text-amber-400 bg-amber-500/10 border-amber-500/20'
+                        : 'text-amber-400 bg-amber-500/10 border-amber-500/20'
                   }`}>
                     <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                    {dataSource === 'supabase' ? 'Live Database' : 'Static Fallback'}
+                    {dataSource === 'supabase'
+                      ? 'Live Database'
+                      : dataSource === 'empty'
+                        ? 'Connected — No Data'
+                        : 'Static Fallback'}
                   </span>
                 )}
               </div>
@@ -121,12 +127,24 @@ export default function BenchmarksPage() {
 
             {!loading && categories.length === 0 && (
               <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-6 text-center">
-                <p className="text-amber-400 font-medium mb-1">Database not connected</p>
+                <p className="text-amber-400 font-medium mb-1">
+                  {dataSource === 'empty' ? 'Database connected — no benchmark data yet' : 'Database not connected'}
+                </p>
                 <p className="text-slate-500 text-sm">
-                  Add <code className="text-slate-300 bg-[#0f2040] px-1 rounded">NEXT_PUBLIC_SUPABASE_URL</code> and{' '}
-                  <code className="text-slate-300 bg-[#0f2040] px-1 rounded">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to{' '}
-                  <code className="text-slate-300 bg-[#0f2040] px-1 rounded">.env.local</code>, then run{' '}
-                  <code className="text-slate-300 bg-[#0f2040] px-1 rounded">npx tsx scripts/seed.ts</code>.
+                  {dataSource === 'empty' ? (
+                    <>
+                      Run the seed script:{' '}
+                      <code className="text-slate-300 bg-[#0f2040] px-1 rounded">npm run seed</code>
+                      {' '}(or paste <code className="text-slate-300 bg-[#0f2040] px-1 rounded">supabase/seed.sql</code> in the Supabase SQL Editor).
+                    </>
+                  ) : (
+                    <>
+                      Add <code className="text-slate-300 bg-[#0f2040] px-1 rounded">NEXT_PUBLIC_SUPABASE_URL</code> and{' '}
+                      <code className="text-slate-300 bg-[#0f2040] px-1 rounded">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to{' '}
+                      <code className="text-slate-300 bg-[#0f2040] px-1 rounded">.env.local</code>, then run{' '}
+                      <code className="text-slate-300 bg-[#0f2040] px-1 rounded">npm run seed</code>.
+                    </>
+                  )}
                 </p>
               </div>
             )}
