@@ -38,6 +38,17 @@ const NAV_ITEMS = [
       </svg>
     ),
   },
+  {
+    href: '/dashboard/benchmarks',
+    label: '2025 Benchmarks',
+    icon: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8}
+          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+      </svg>
+    ),
+    badge: 'NEW',
+  },
 ];
 
 export default function Sidebar() {
@@ -104,7 +115,16 @@ export default function Sidebar() {
                 }`}
             >
               <span className={active ? 'text-[#00b4d8]' : 'text-slate-500'}>{item.icon}</span>
-              {!collapsed && <span>{item.label}</span>}
+              {!collapsed && (
+                <span className="flex items-center gap-2 flex-1">
+                  {item.label}
+                  {'badge' in item && item.badge && (
+                    <span className="text-[9px] font-bold bg-[#00b4d8]/20 text-[#00b4d8] px-1.5 py-0.5 rounded-full">
+                      {item.badge}
+                    </span>
+                  )}
+                </span>
+              )}
             </Link>
           );
         })}
@@ -114,8 +134,8 @@ export default function Sidebar() {
       {!collapsed && (
         <div className="mx-3 mb-3 p-3 rounded-xl bg-[#0a1628]/60 border border-[#1e3a6e]/50">
           <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1">Data as of</p>
-          <p className="text-white text-xs font-medium">FY 2023 · Est. + Projected</p>
-          <p className="text-slate-500 text-[10px] mt-0.5">Sources: ONC, HHSC, HIMSS</p>
+          <p className="text-white text-xs font-medium">FY 2023 + 2024/25 Data</p>
+          <p className="text-slate-500 text-[10px] mt-0.5">ONC · THSA · HIO Survey</p>
         </div>
       )}
 
